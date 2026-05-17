@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product — Dark Roar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <header>
+    <div class="logo">DARK ROAR</div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart 🛒</a>
+    </nav>
+</header>
+</header>
+
+<section class="product-page">
+    <div class="product-container">
+
+        <!-- Product Images -->
+        <div class="product-gallery">
+            <img src="productsnlogo/olivegreen-hoodie.png" alt="Olive Tint">
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+            <h1>Olive Tint</h1>
+            <p class="price">₹1,999</p>
+
+            <p class="description">
+                Engineered for everyday precision. A structured silhouette meets a soft,
+breathable fabric that moves effortlessly from street to statement.
+Clean lines. Timeless attitude.
+
+            </p>
+
+            <h3>Select Size</h3>
+            <div class="sizes">
+                <button>S</button>
+                <button>M</button>
+                <button>L</button>
+                <button>XL</button>
+            </div>
+
+            <h3>Quantity</h3>
+<div class="qty">
+  <button onclick="changeQty(-1)">−</button>
+  <span id="qty">1</span>
+  <button onclick="changeQty(1)">+</button>
+</div>
+
+            <div class="cta-buttons">
+    <button class="buy-now" onclick="buyNow('Olive Tint', 1999)">Buy Now</button>
+    <button class="add-to-cart"
+onclick="addToCart(
+'Olive Tint',
+1999,
+'productsnlogo/olivegreen-hoodie.png',
+document.querySelector('.sizes button.active')?.innerText || 'Not selected',
+'Minimal olive tone with a refined silhouette for everyday premium wear.',
+document.getElementById('qty')?.innerText || 1
+)">
+Add to Cart
+</button>
+</div>
+
+        </div>
+
+    </div>
+</section>
+<script src="cart.js"></script>
+<script>
+document.querySelectorAll('.sizes button').forEach(btn => {
+    btn.addEventListener('click', function () {
+        document.querySelectorAll('.sizes button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+</script>
+<script>
+let quantity = 1;
+
+function changeQty(amount) {
+  quantity += amount;
+  if (quantity < 1) quantity = 1;
+  document.getElementById("qty").innerText = quantity;
+}
+</script>
+<script>
+function handleAddToCart(btn, name, price, image, description) {
+  const productBox = btn.closest('.product-info');
+  const activeSize = productBox.querySelector('.sizes button.active');
+  const size = activeSize ? activeSize.innerText : "Not selected";
+
+  const qtyElement = document.getElementById("qty");
+  const quantity = qtyElement ? Number(qtyElement.innerText) : 1;
+
+  addToCart(name, price, image, size, description, quantity);
+}
+</script>
+</body>
+</html>

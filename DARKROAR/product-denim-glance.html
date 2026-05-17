@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product — Dark Roar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <header>
+    <div class="logo">DARK ROAR</div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart 🛒</a>
+    </nav>
+</header>
+</header>
+
+<section class="product-page">
+    <div class="product-container">
+
+        <!-- Product Images -->
+        <div class="product-gallery">
+            <img src="productsnlogo/denim-collor.png" alt="Denim Glance">
+        </div>
+
+        <!-- Product Info -->
+        <div class="product-info">
+            <h1>Denim Glance</h1>
+            <p class="price">₹1,999</p>
+
+            <p class="description">
+A refined take on casual structure. Designed with a crisp collar profile and balanced fit, delivering comfort without compromising edge. Understated. Intentional. Versatile.
+</p>
+
+            <h3>Select Size</h3>
+            <div class="sizes">
+                <button>S</button>
+                <button>M</button>
+                <button>L</button>
+                <button>XL</button>
+            </div>
+
+            <h3>Quantity</h3>
+<div class="qty">
+  <button onclick="changeQty(-1)">−</button>
+  <span id="qty">1</span>
+  <button onclick="changeQty(1)">+</button>
+</div>
+
+            <div class="cta-buttons">
+    <button class="buy-now" onclick="buyNow('Denim Glance', 2999)">Buy Now</button>
+    <button class="add-to-cart"
+onclick="addToCart(
+'Denim Glance',
+2999,
+'productsnlogo/denim-collor.png',
+document.querySelector('.sizes button.active')?.innerText || 'Not selected',
+'Modern denim layer with a clean finish and versatile everyday appeal.',
+document.getElementById('qty')?.innerText || 1
+)">
+Add to Cart
+</button>
+</div>
+
+        </div>
+
+    </div>
+</section>
+<script src="cart.js"></script>
+<script>
+document.querySelectorAll('.sizes button').forEach(btn => {
+    btn.addEventListener('click', function () {
+        document.querySelectorAll('.sizes button').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+    });
+});
+</script>
+<script>
+let quantity = 1;
+
+function changeQty(amount) {
+  quantity += amount;
+  if (quantity < 1) quantity = 1;
+  document.getElementById("qty").innerText = quantity;
+}
+</script>
+<script>
+function handleAddToCart(btn, name, price, image, description) {
+  const productBox = btn.closest('.product-info');
+  const activeSize = productBox.querySelector('.sizes button.active');
+  const size = activeSize ? activeSize.innerText : "Not selected";
+
+  const qtyElement = document.getElementById("qty");
+  const quantity = qtyElement ? Number(qtyElement.innerText) : 1;
+
+  addToCart(name, price, image, size, description, quantity);
+}
+</script>
+</body>
+</html>

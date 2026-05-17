@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart — Dark Roar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">DARK ROAR</div>
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="cart.html">Cart 🛒 <span id="cart-count">0</span></a>
+    </nav>
+</header>
+
+<section class="cart-page">
+    <h1>Your Cart</h1>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-summary">
+        <h2>Total: ₹<span id="cart-total">0</span></h2>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+        <button class="clear-cart" onclick="clearCart()">Clear Cart</button>
+    </div>
+</section>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let container = document.getElementById("cart-items");
+let totalEl = document.getElementById("cart-total");
+
+function renderCart() {
+    container.innerHTML = "";
+    let total = 0;
+
+    if (cart.length === 0) {
+        container.innerHTML = "<p class='empty'>Your cart is empty.</p>";
+        totalEl.textContent = "0";
+        return;
+    }
+
+    cart.forEach((item, index) => {
+  total += Number(item.price) * (item.quantity || 1);
+
+  container.innerHTML += `
+  <div class="cart-item">
+    <img src="${item.image}" width="90">
+
+    <div class="cart-details">
+      <h3>${item.name}</h3>
+      <p>Size: ${item.size || "Not selected"}</p>
+
+      <!-- Quantity Controls -->
+      <div class="cart-qty">
+        <button onclick="changeCartQty(${index}, -1)">−</button>
+        <span>${item.quantity || 1}</span>
+        <button onclick="changeCartQty(${index}, 1)">+</button>
+      </div>
+
+      <p>${item.description}</p>
+      <p class="price">₹${Number(item.price) * (item.quantity || 1)}</p>
+    </div>
+
+    <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+  </div>
+`;
+});
+
+totalEl.textContent = total;
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+renderCart();
+function checkout() {
+  const phone = "917276156768";
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+  let message = "🛍️ *New Order - Dark Roar*\n\n";
+
+  let grandTotal = 0;
+
+  cart.forEach(item => {
+    const qty = item.quantity || 1;
+    const itemTotal = item.price * qty;
+    grandTotal += itemTotal;
+
+    message += `• ${item.name}\n`;
+    message += `  Size: ${item.size}\n`;
+    message += `  Qty: ${qty}\n`;
+    message += `  Price: ₹${itemTotal}\n\n`;
+  });
+
+  message += `🧾 Total: ₹${grandTotal}`;
+
+  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+  window.open(url, "_blank");
+}
+</script>
+
+<script src="cart.js"></script>
+</body>
+</html>      
